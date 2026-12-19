@@ -1,6 +1,13 @@
 name: Render promo
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'render-request.json'
+      - 'src/**'
+      - 'scripts/**'
+      - 'package.json'
 permissions:
   contents: read
 jobs:
