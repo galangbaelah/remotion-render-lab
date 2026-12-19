@@ -1,4 +1,4 @@
-import math, struct, wave
+import math, os, struct, wave
 rate=48000; duration=8.0; n=int(rate*duration); samples=[0.0]*n
 def tone(start,dur,freq,amp,kind='sine'):
     for i in range(int(start*rate),min(n,int((start+dur)*rate))):
@@ -19,6 +19,7 @@ for beat in range(16):
 tone(4.60,0.75,1567.98,0.32,'bell'); tone(4.82,0.65,2093.0,0.22,'bell')
 for j,f in enumerate([523.25,659.25,783.99,1046.5]): tone(6.65+j*0.16,0.55,f,0.11,'bell')
 peak=max(abs(x) for x in samples) or 1; scale=min(0.85,0.85/peak)
+os.makedirs('public', exist_ok=True)
 with wave.open('public/audio.wav','wb') as out:
     out.setnchannels(1); out.setsampwidth(2); out.setframerate(rate)
     out.writeframes(b''.join(struct.pack('<h',int(max(-1,min(1,x*scale))*32767)) for x in samples))
